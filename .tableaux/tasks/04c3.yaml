@@ -1,0 +1,19 @@
+title: Gate conditions in the detail panes
+description: >
+  Shows a gate's risk, conditions and guidance in the detail panes that show
+  a gate in full, the work queue's pane first, while the grid and the queue's
+  list keep the one-line criteria. tablotui reads the fields from tablo's
+  views at language 0.5.0 and shows a project at 0.4.0 as before.
+assignee: noreply@anthropic.com
+references:
+  - { url: https://github.com/nbyoung/tableaux/blob/main/.tableaux/tasks/a0de.yaml, text: "The gate conditions and the views that show them" }
+  - { url: https://github.com/nbyoung/tableaux/blob/main/VIEWS.md#contributor-work-queue, text: "The contributor work queue" }
+  - { url: https://github.com/nbyoung/tablo/blob/main/.tableaux/tasks/3d4f.yaml, text: "The views that carry the fields" }
+  - { url: .tableaux/tasks/0afa.yaml, text: "The detail panes this task extends" }
+requires:
+  - { subproject: { url: https://github.com/nbyoung/tablo, id: "3d4f" }, from: design, to: design, text: The fields' shape in tablo's views }
+  - { subproject: { url: https://github.com/nbyoung/tablo, id: "3d4f" }, from: implementation, to: implementation, text: The tablo that reads 0.5.0 }
+junctions:
+  mockup:         { applies: false }
+  function:       { applies: false }
+parent: { id: "40e8", order: 7 }
