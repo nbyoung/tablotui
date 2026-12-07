@@ -1,9 +1,9 @@
 # tablotui's own Tableaux workflow: the consumer workflow of the snapshot
 # action (design 1422), as snapshot/consumer.yml of nbyoung/tabloio gives it,
 # with one step more. It validates the plan on every push and pull request and
-# regenerates TABLEAUX.md on main. The plan requires tasks of tabloio by its
-# URL at a commit, and a tool reads such a project in a clone that a mapping
-# outside the project files names, so the step clones tabloio and maps its URL
+# regenerates TABLEAUX.md on main. The plan requires tasks of tabloio and tablo
+# by their URLs, and a tool reads such a project in a clone that a mapping
+# outside the project files names, so the step clones both and maps their URLs
 # there, as tabloio's own workflow does for tablo.
 name: Tableaux
 on:
@@ -25,4 +25,6 @@ jobs:
         run: |
           git clone -q https://github.com/nbyoung/tabloio "$RUNNER_TEMP/tabloio"
           git config --global tableaux.https://github.com/nbyoung/tabloio.path "$RUNNER_TEMP/tabloio"
+          git clone -q https://github.com/nbyoung/tablo "$RUNNER_TEMP/tablo"
+          git config --global tableaux.https://github.com/nbyoung/tablo.path "$RUNNER_TEMP/tablo"
       - uses: nbyoung/tabloio/snapshot@v0.2.0
