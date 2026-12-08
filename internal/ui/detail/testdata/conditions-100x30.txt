@@ -1,0 +1,30 @@
+Tableaux tooling · main at 3cdae52, 2026-10-05
+┌─ 2 Queue nbyoung@nbyoung.com · 5 items · detail ──────────────────────────────────── 1–26 of 123 ─
+│ Reviews owed: 1
+│   e9c6 Abstract views · 📐 design · claude-fable · 2026-09-30
+│     Gate: 📐 design, Design: A model and sufficient tests exist
+│     Risk: The solution does not hold across every environment, input and interface, or its parts
+│       do not compose
+│     Conditions:
+│       1. The design defines every execution environment, target and peripheral hardware
+│          configuration the solution supports
+│       2. The design models the composite system's function and performance well enough to
+│          implement from
+│       3. The design enumerates the input combinations and failure modes the functional prototype
+│          deferred, and states the intended behaviour for each
+│       4. The design defines every system and integration test of function and performance, each
+│          traceable to a requirement or to the model
+│       5. The design defines the field evaluation criteria that the validation gate applies
+│       6. The design identifies and references every externally sourced component
+│       7. The design specifies, or references the specification of, every component interface
+│          completely
+│     Guidance:
+│       - Sufficient means a reviewer can derive the implementation and its tests without making a
+│         further design decision
+│       - Completeness costs time before implementation; a gap left here surfaces as rework during
+│         integration, where it costs most
+│     Contributor: 🤖 noreply@anthropic.com, model claude-fable, from bc63
+│     Reviewer: 👀 nbyoung@nbyoung.com, from 437e
+│     Requires:
+zoom on: the focused pane takes the body
+↑↓ line  enter select task  d detail  p provenance  f fold  ? help  q quit

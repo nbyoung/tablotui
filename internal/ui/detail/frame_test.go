@@ -88,6 +88,34 @@ func TestPaneViewFitsItsRectangle(t *testing.T) {
 	}
 }
 
+// T8 of 04c3: the queue pane over the conditions fixture fits its rectangle at
+// its first row and after G, under both measures.
+func TestQueuePaneWithConditionsFitsItsRectangle(t *testing.T) {
+	for _, grapheme := range []bool{false, true} {
+		method := ansi.WcWidth
+		if grapheme {
+			method = ansi.GraphemeWidth
+		}
+		for _, keys := range []string{"", "G"} {
+			x := pane(t, "queue", "testdata/conditions", 80, 20).open().sel("", "").keys(keys)
+			x.c.Measure = ui.Measure{Method: method}
+			for w := 1; w <= 88; w++ {
+				for _, h := range []int{1, 2, 5, 12, 40} {
+					lines := strings.Split(x.p.View(w, h, x.c), "\n")
+					if len(lines) != h {
+						t.Fatalf("keys %q %dx%d: %d lines", keys, w, h, len(lines))
+					}
+					for i, l := range lines {
+						if got := x.c.Measure.Width(ansi.Strip(l)); got != w {
+							t.Fatalf("keys %q %dx%d: line %d is %d cells wide: %q", keys, w, h, i, got, l)
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
 // T12: 1 to 4 and z.
 func TestDigitsOpenFocusAndClosePanes(t *testing.T) {
 	r := newRig(t, "testdata", 100, 30).keys("E down down down down")
