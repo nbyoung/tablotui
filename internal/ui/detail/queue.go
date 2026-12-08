@@ -3,6 +3,7 @@ package detail
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/nbyoung/tablotui/internal/view/list"
@@ -157,6 +158,77 @@ func (w words) edgeText(r list.Requirement) string {
 	return join(", ", t, w.edge(r), r.Text) + ": " + condition(r)
 }
 
+// fieldsGate returns the gate whose risk, conditions and guidance an item
+// shows at detail (VIEWS.md, Contributor work queue; a0de decision 4): the
+// legend's entry for the item's gate for a review owed, work ready and work
+// waiting, and the definition gate, the legend's second entry, for an
+// authorisation owed. A reaffirmation, a kind the pane does not know, and a
+// gate that states none of the three give false.
+func (w words) fieldsGate(it list.QueueItem) (list.Gate, bool) {
+	var g list.Gate
+	switch it.Kind {
+	case "review", "ready", "waiting":
+		found := false
+		for _, lg := range w.legend.Gates {
+			if lg.Key == it.Gate {
+				g, found = lg, true
+				break
+			}
+		}
+		if !found {
+			return list.Gate{}, false
+		}
+	case "authorisation":
+		// tablo's legend holds every gate in file order, undefined first.
+		if len(w.legend.Gates) < 2 {
+			return list.Gate{}, false
+		}
+		g = w.legend.Gates[1]
+	default:
+		return list.Gate{}, false
+	}
+	if g.Risk == "" && len(g.Conditions) == 0 && len(g.Guidance) == 0 {
+		return list.Gate{}, false
+	}
+	return g, true
+}
+
+// gateFields draws, beneath an item's gate line, the risk, the conditions
+// and the guidance of the gate fieldsGate returns, each only where the gate
+// states it; an authorisation whose gate is not the definition gate first
+// names the gate it authorises. Each line belongs to the item, so enter
+// selects the item's task at the item's gate.
+func (w words) gateFields(it list.QueueItem, item int) []Line {
+	g, ok := w.fieldsGate(it)
+	if !ok {
+		return nil
+	}
+	var out []Line
+	add := func(label, text string, indent, hang int) {
+		out = append(out, Line{Label: label, Text: text, Indent: indent, Hang: hang, Item: item, Task: it.Task.ID, Gate: it.Gate})
+	}
+	if it.Kind == "authorisation" && it.Gate != g.Key {
+		add("", "Authorises: "+join(": ", join(", ", symbolKey(g.Symbol, g.Key), g.Name), g.Criteria), 4, 2)
+	}
+	if g.Risk != "" {
+		add("", "Risk: "+g.Risk, 4, 2)
+	}
+	if len(g.Conditions) > 0 {
+		add("", "Conditions:", 4, 0)
+		hang := len(strconv.Itoa(len(g.Conditions))) + 2
+		for i, c := range g.Conditions {
+			add(strconv.Itoa(i+1)+".", c, 6, hang)
+		}
+	}
+	if len(g.Guidance) > 0 {
+		add("", "Guidance:", 4, 0)
+		for _, c := range g.Guidance {
+			add("-", c, 6, 2)
+		}
+	}
+	return out
+}
+
 // queueDetail draws what lies beneath an entry at the detail level.
 func (w words) queueDetail(it list.QueueItem, item int) []Line {
 	var out []Line
@@ -176,6 +248,7 @@ func (w words) queueDetail(it list.QueueItem, item int) []Line {
 		}
 		add(4, "Gate: "+g)
 	}
+	out = append(out, w.gateFields(it, item)...)
 	if j := it.Junction; j != nil {
 		if j.Contributor != "" || j.Model != "" {
 			var sym string
