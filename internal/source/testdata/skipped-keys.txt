@@ -39,7 +39,10 @@ blockage not_due/*/status/kind
 blockage not_due/*/status/uncommitted
 blockage not_due/*/status/why
 context commands
+context legend/gates/*/conditions
 context legend/gates/*/criteria
+context legend/gates/*/guidance
+context legend/gates/*/risk
 context legend/marks/*/junction
 context legend/marks/*/meaning
 context legend/reasons/*/reserved
@@ -131,7 +134,10 @@ queue items/*/status/uncommitted
 queue items/*/status/why
 queue items/*/status_commit/parents
 tableau commands
+tableau legend/gates/*/conditions
 tableau legend/gates/*/criteria
+tableau legend/gates/*/guidance
+tableau legend/gates/*/risk
 tableau legend/marks/*/junction
 tableau legend/marks/*/meaning
 tableau legend/reasons/*/reserved

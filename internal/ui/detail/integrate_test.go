@@ -506,3 +506,90 @@ func TestIntegrateA5CursorMove(t *testing.T) {
 		}
 	})
 }
+
+// queueDocument opens the queue pane over src for viewer at detail and
+// returns its rows at 78 columns, the title first.
+func queueDocument(t *testing.T, src *source.Tablo, viewer string) []string {
+	t.Helper()
+	x := pane(t, "queue", "testdata", 80, 30).withSource(src)
+	x.send(ui.ReadingMsg{Viewer: viewer, Role: "contributor"})
+	x.open().sel("", "")
+	return strings.Split(strings.TrimRight(x.doc(78), "\n"), "\n")
+}
+
+// itemRows returns the rows of doc that belong to the item of task, from its
+// line to the next item or heading.
+func itemRows(doc []string, task string) []string {
+	var out []string
+	in := false
+	for _, r := range doc {
+		switch {
+		case strings.HasPrefix(r, "  "+task+" "):
+			in = true
+		case in && strings.HasPrefix(r, "  ") && !strings.HasPrefix(r, "   "):
+			return out
+		case in && !strings.HasPrefix(r, "  ") && r != "":
+			return out
+		}
+		if in {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+// T6 of 04c3: through the adapter, the queue pane draws the fields of the
+// gate an item reaches where the plan states them, and none where it does
+// not.
+func TestIntegrateGateConditions(t *testing.T) {
+	const pat, olive = "pat@example.org", "olive@example.org"
+	open := func(t *testing.T, name, ref string) *source.Tablo {
+		return adapter(t, corpustest.Entry(t, name), ref, watch.State{})
+	}
+	fieldLine := func(r string) bool {
+		r = strings.TrimSpace(r)
+		return strings.HasPrefix(r, "Risk:") || strings.HasPrefix(r, "Conditions:") || strings.HasPrefix(r, "Guidance:") || strings.HasPrefix(r, "Authorises:")
+	}
+	// none asserts that each viewer has a queue and that no row of it is a field.
+	none := func(t *testing.T, src *source.Tablo, viewers ...string) {
+		t.Helper()
+		for _, v := range viewers {
+			doc := queueDocument(t, src, v)
+			if len(doc) < 3 {
+				t.Errorf("%s: the queue holds no item: %q", v, doc)
+			}
+			for _, r := range doc {
+				if fieldLine(r) {
+					t.Errorf("%s: a field line stands: %q", v, r)
+				}
+			}
+		}
+	}
+	t.Run("gate-conditions", func(t *testing.T) {
+		src := open(t, "gate-conditions", "")
+		got := strings.Join(itemRows(queueDocument(t, src, pat), "b2c9"), "\n")
+		for _, want := range []string{
+			"    Gate: \U0001F4D0 design, Design: A model and sufficient tests exist\n    Risk: The solution does not hold",
+			"    Conditions:\n      1. The design models the composite system's function and performance\n         well enough to implement from\n      2. The design defines",
+			"      3. The design names its sources: every externally sourced component,\n         identified and referenced\n    Guidance:\n      - Sufficient means a reviewer can derive",
+			"    Contributor:",
+		} {
+			if !strings.Contains(got, want) {
+				t.Errorf("pat's item lacks %q:\n%s", want, got)
+			}
+		}
+		if n := strings.Count(got, "Risk:"); n != 1 {
+			t.Errorf("%d risk lines", n)
+		}
+		// Olive's queue holds the reaffirmation, which draws the criteria alone.
+		none(t, src, olive)
+	})
+	t.Run("gate-conditions-raised", func(t *testing.T) {
+		none(t, open(t, "gate-conditions-raised", ""), pat)
+		none(t, open(t, "gate-conditions-raised", "before"), pat)
+	})
+	t.Run("criteria alone", func(t *testing.T) {
+		none(t, open(t, "gate-criteria-alone", ""), pat)
+		none(t, open(t, "weather-station", ""), "ada@example.org", "dan@example.org")
+	})
+}

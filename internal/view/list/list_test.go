@@ -141,3 +141,51 @@ func TestLevel(t *testing.T) {
 		}
 	}
 }
+
+// T1 of 04c3: the mirror reads the three members of a gate, and every fixture
+// that predates language 0.5.0 decodes with them zero.
+func TestDecodeGateConditions(t *testing.T) {
+	f, err := os.Open("../../ui/detail/testdata/conditions/queue.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = f.Close() }()
+	var v Queue
+	if err := Decode(f, &v); err != nil {
+		t.Fatal(err)
+	}
+	gates := v.Legend.Gates
+	if len(gates) != 10 || gates[0].Key != "undefined" || gates[1].Key != "defined" {
+		t.Fatalf("gates = %+v", gates)
+	}
+	if u := gates[0]; u.Risk == "" || len(u.Conditions) != 0 || len(u.Guidance) != 0 {
+		t.Errorf("undefined = %+v", u)
+	}
+	d := gates[1]
+	if d.Risk == "" || len(d.Conditions) != 7 || len(d.Guidance) != 3 {
+		t.Errorf("defined = %+v", d)
+	}
+	for _, s := range append(append([]string{}, d.Conditions...), d.Guidance...) {
+		if s == "" {
+			t.Errorf("defined holds an empty entry: %+v", d)
+		}
+	}
+
+	for _, pattern := range []string{"testdata/*.json", "testdata/*/*.json"} {
+		m, err := filepath.Glob(pattern)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, path := range m {
+			h, err := decodeFile(t, path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, g := range h.Legend.Gates {
+				if g.Risk != "" || g.Conditions != nil || g.Guidance != nil {
+					t.Errorf("%s: gate %s reads %+v", path, g.Key, g)
+				}
+			}
+		}
+	}
+}

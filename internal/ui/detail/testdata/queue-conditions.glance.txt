@@ -1,0 +1,17 @@
+2 Queue nbyoung@nbyoung.com · 5 items · glance
+Reviews owed: 1
+  e9c6 Abstract views · 📐 design · claude-fable · 2026-09-30
+
+Authorisations owed: 1
+  3c5d Dashboard; proposed; the deciding commit is not by an authority · 📌
+    mockup · 2026-09-22
+
+Work ready: 1
+  7166 Language clarifications · 🚀 release · 2026-09-30
+
+Reaffirmations: 1
+  437e Tableaux tooling · 📝 defined · 2026-09-29, 1 day
+
+Work waiting: 1
+  99f0 Gate definition view in Markdown; waits for e9c6 Abstract views at
+    design · 📌 mockup · claude-opus · 2026-09-29
