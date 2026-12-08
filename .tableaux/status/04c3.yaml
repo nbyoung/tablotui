@@ -1,3 +1,3 @@
-gate: design
+gate: implementation
 state: nominal
-note: design/04c3.md with the owner's decisions of 2026-12-08 settles how the queue pane shows a gate's risk, conditions and guidance; implementation moves the tablo pin to main as a pseudo-version and the corpus lock to the umbrella's 92d8eee
+note: The queue pane draws a gate's risk, conditions and guidance with tests T1 to T9 and tablo pinned at its main; the unit gate runs those tests as the design maps them; nothing waits on another task here
