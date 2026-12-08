@@ -1,0 +1,143 @@
+2 Queue nbyoung@nbyoung.com · 5 items · detail
+Reviews owed: 1
+  e9c6 Abstract views · 📐 design · claude-fable · 2026-09-30
+    Gate: 📐 design, Design: A model and sufficient tests exist
+    Risk: The solution does not hold across every environment, input and
+      interface, or its parts do not compose
+    Conditions:
+      1. The design defines every execution environment, target and peripheral
+         hardware configuration the solution supports
+      2. The design models the composite system's function and performance
+         well enough to implement from
+      3. The design enumerates the input combinations and failure modes the
+         functional prototype deferred, and states the intended behaviour for
+         each
+      4. The design defines every system and integration test of function and
+         performance, each traceable to a requirement or to the model
+      5. The design defines the field evaluation criteria that the validation
+         gate applies
+      6. The design identifies and references every externally sourced
+         component
+      7. The design specifies, or references the specification of, every
+         component interface completely
+    Guidance:
+      - Sufficient means a reviewer can derive the implementation and its
+        tests without making a further design decision
+      - Completeness costs time before implementation; a gap left here
+        surfaces as rework during integration, where it costs most
+    Contributor: 🤖 noreply@anthropic.com, model claude-fable, from bc63
+    Reviewer: 👀 nbyoung@nbyoung.com, from 437e
+    Requires:
+      c2ad Roles, design → design, The role names the views refer to: met
+    Unblocks:
+      99f0 Gate definition view in Markdown, design → mockup, The abstract
+        definition of the view: met
+    Status: 📝 defined 🟢 nominal 👓 review, 2026-09-30,
+      noreply@anthropic.com: The VIEWS.md design on branch
+      worktree-agent-a6b84238bbacc4fcd awaits the owner's review at the design
+      gate
+
+Authorisations owed: 1
+  3c5d Dashboard; proposed; the deciding commit is not by an authority · 📌
+    mockup · 2026-09-22
+    Gate: 📌 mockup, Mockup: A mockup conveys the outcome and its essential
+      trade-offs
+    Authorises: 📝 defined, Defined: Title, description, assignee and
+      references define the outcome
+    Risk: Nobody agrees what the task delivers, why, or who answers for it
+    Conditions:
+      1. The title is a noun phrase that names the main artefact the task
+         delivers or the property it achieves
+      2. The title is short enough to recognise at a glance and specific
+         enough to tell the task apart from every other task in the project
+      3. The description states the outcome, its purpose and its scope,
+         including what lies outside it, well enough that an informed domain
+         expert can specify the mockup and the functional prototype
+      4. The assignee answers for all the task's work, doing it or delegating
+         it through the task's junctions
+      5. The references cite every applicable historical precedent,
+         requirement, design pattern and technical constraint
+      6. The junctions, the task's own or those it inherits, record each gate
+         that does not apply and each gate the task hands to a subproject
+      7. The requirements name every task whose result this task needs
+    Guidance:
+      - The description states the outcome, not the method; detail that
+        belongs to the design binds the solution too early
+      - A change to an authorised task by anyone but one of its authorities
+        returns it to proposed (the Tableaux README.md, Proposed and
+        authorised tasks), so a definition that has to change often was not
+        ready
+      - A task with no applicable reference carries none; the condition asks
+        for every reference that applies, not for at least one
+
+Work ready: 1
+  7166 Language clarifications · 🚀 release · 2026-09-30
+    Gate: 🚀 release, Release: All variants documented and approved
+    Risk: The delivered solution cannot be identified, reproduced, supported
+      or traced to its approval
+    Conditions:
+      1. The documentation describes every released variant, and the
+         junction's reviewer, or its contributor where it has none, approves
+         each
+      2. The released artefacts are exactly the validated ones, identified by
+         version and digest
+      3. The project documents every source repository and secures it against
+         loss and unauthorised change
+      4. The project documents every build configuration and workflow and
+         keeps them under version control, so that an authorised party can
+         rebuild each variant
+      5. The release states its known issues, its limitations, the licences of
+         its own and its externally sourced components, and how users report
+         defects
+    Guidance:
+      - Each approval step protects users and delays them; the project sets
+        the controls the outcome's risk warrants
+    Contributor: 🧑 nbyoung@nbyoung.com, by default
+
+Reaffirmations: 1
+  437e Tableaux tooling · 📝 defined · 2026-09-29, 1 day
+    Gate: 📝 defined, Defined: Title, description, assignee and references
+      define the outcome
+
+Work waiting: 1
+  99f0 Gate definition view in Markdown; waits for e9c6 Abstract views at
+    design · 📌 mockup · claude-opus · 2026-09-29
+    Gate: 📌 mockup, Mockup: A mockup conveys the outcome and its essential
+      trade-offs
+    Risk: The task delivers the wrong outcome, one its users or neighbouring
+      tasks do not want
+    Conditions:
+      1. The mockup depicts each aspect of the outcome that its users or
+         neighbouring tasks might not accept, among its appearance, its
+         function as they would experience it, and its interfaces with their
+         outcomes
+      2. The mockup puts the task's essential trade-offs before an informed
+         analyst, in whatever medium conveys them most cheaply and quickly
+      3. Deliberation over the mockup settles, or explicitly defers, each
+         trade-off it raises
+      4. The mockup claims nothing about feasibility; whatever technology it
+         uses, it is no evidence for the functional prototype gate
+    Guidance:
+      - The mockup omits the aspects nobody doubts; depicting them costs time
+        and settles nothing
+      - The mockup exists to provoke deliberation and explore the solution
+        space cheaply; its value lies in the discussion, not in its fidelity
+      - A person might use hand-drawn sketches, scale or toy physical models,
+        or altered screenshots of incumbent solutions
+      - An agent may use sophisticated media, or the eventual implementation
+        technology, where that conveys the mockup's goals most expediently
+      - The mockup is scaffolding; the project does not maintain it after the
+        gate, and later decisions live in the design (Parnas and Clements, "A
+        Rational Design Process: How and Why to Fake It", 1986)
+      - More fidelity answers more questions, but it costs time and anchors
+        the discussion on one solution
+    Requires:
+      e9c6 Abstract views, design → mockup, The abstract definition of the
+        view: unmet
+    Its parent unblocks:
+      bc86 Markdown views at 📌 mockup is required by 6103 tabloio: command
+        line, output and input, mockup → design, The Markdown mockups it
+        reproduces: unmet
+    Status: 📝 defined 🟢 nominal, 2026-09-29, noreply@anthropic.com: Mockup
+      waits for Abstract views (e9c6) at design
+    Do not start: the cause stands.
