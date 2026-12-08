@@ -1,4 +1,3 @@
-gate: defined
+gate: design
 state: nominal
-reason: review
-note: design/04c3.md on branch wave/04c3 awaits the owner's review at the design gate
+note: design/04c3.md with the owner's decisions of 2026-12-08 settles how the queue pane shows a gate's risk, conditions and guidance; implementation moves the tablo pin to main as a pseudo-version and the corpus lock to the umbrella's 92d8eee
