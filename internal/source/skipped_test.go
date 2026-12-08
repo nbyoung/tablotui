@@ -25,12 +25,32 @@ import (
 const skippedKeysFile = "testdata/skipped-keys.txt"
 
 // TestTheKeysTablotuiSkips derives each view tablotui reads over the corpus
-// entry weather-station through the adapter, decodes it into the program's
-// types, and compares their JSON with tablo's data as a projection of it.
-// Each key of tablo's data that the types skip stands in skippedKeysFile,
-// and each key there is one a view skips.
+// entries weather-station and gate-conditions through the adapter, decodes it
+// into the program's types, and compares their JSON with tablo's data as a
+// projection of it. The second entry states risk, conditions and guidance,
+// which the grid's types skip and the list types read (04c3 decision 4).
+// Each key of tablo's data that the types skip stands in skippedKeysFile, and
+// each key there is one a view skips.
 func TestTheKeysTablotuiSkips(t *testing.T) {
-	dir := corpustest.Entry(t, "weather-station")
+	skipped := map[string]bool{}
+	for _, e := range []struct {
+		entry  string
+		tasks  []string
+		people []string
+	}{
+		{"weather-station", []string{"a1c0", "3c5d", "4e2b", "7b2e", "9f31", "c07d"}, []string{"ada@example.org", "ben@example.org", "dan@example.org"}},
+		{"gate-conditions", []string{"e4a1", "b2c9"}, []string{"olive@example.org", "pat@example.org"}},
+	} {
+		skipKeys(t, e.entry, e.tasks, e.people, skipped)
+	}
+	checkSkippedKeys(t, skipped)
+}
+
+// skipKeys adds to skipped the keys the types skip in the views over one
+// corpus entry.
+func skipKeys(t *testing.T, entry string, tasks, people []string, skipped map[string]bool) {
+	t.Helper()
+	dir := corpustest.Entry(t, entry)
 	src, _ := stored(t, dir, "", watch.State{})
 	ctx := t.Context()
 
@@ -39,8 +59,6 @@ func TestTheKeysTablotuiSkips(t *testing.T) {
 		p    tablo.Params
 	}
 	window := func(n int) *int { return &n }
-	tasks := []string{"a1c0", "3c5d", "4e2b", "7b2e", "9f31", "c07d"}
-	people := []string{"ada@example.org", "ben@example.org", "dan@example.org"}
 	var lines []line
 	for _, level := range []tablo.Level{tablo.LevelGlance, tablo.LevelDetail, tablo.LevelProvenance} {
 		for _, w := range []int{0, 1, 2} {
@@ -48,7 +66,7 @@ func TestTheKeysTablotuiSkips(t *testing.T) {
 		}
 		lines = append(lines,
 			line{tablo.Tableau, tablo.Params{Level: level, Window: window(1), Historical: true}},
-			line{tablo.Tableau, tablo.Params{Level: level, Window: window(1), Person: "ben@example.org", Viewer: "ben@example.org"}},
+			line{tablo.Tableau, tablo.Params{Level: level, Window: window(1), Person: people[1], Viewer: people[1]}},
 		)
 		for _, p := range people {
 			lines = append(lines,
@@ -58,7 +76,7 @@ func TestTheKeysTablotuiSkips(t *testing.T) {
 		}
 		for _, id := range tasks {
 			lines = append(lines,
-				line{tablo.Context, tablo.Params{Level: level, Window: window(1), Task: id, Viewer: "ada@example.org", Role: tablo.RoleOwner}},
+				line{tablo.Context, tablo.Params{Level: level, Window: window(1), Task: id, Viewer: people[0], Role: tablo.RoleOwner}},
 				line{tablo.Task, tablo.Params{Level: level, Task: id}},
 				line{tablo.Blockage, tablo.Params{Level: level, Task: id}},
 				line{tablo.History, tablo.Params{Level: level, Task: id}},
@@ -70,7 +88,6 @@ func TestTheKeysTablotuiSkips(t *testing.T) {
 		)
 	}
 
-	skipped := map[string]bool{}
 	for _, l := range lines {
 		b, _, err := src.view(ctx, l.view, l.p)
 		if err != nil {
@@ -96,7 +113,6 @@ func TestTheKeysTablotuiSkips(t *testing.T) {
 			skipped[string(l.view)+" "+k] = true
 		}
 	}
-	checkSkippedKeys(t, skipped)
 }
 
 // decoded decodes the envelope b of view v into the program's type and
