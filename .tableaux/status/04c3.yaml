@@ -1,3 +1,3 @@
-gate: implementation
+gate: unit
 state: nominal
-note: The queue pane draws a gate's risk, conditions and guidance with tests T1 to T9 and tablo pinned at its main; the unit gate runs those tests as the design maps them; nothing waits on another task here
+note: T1 to T9 pass with go test -count=1 -race plain and with TABLEAUX_CORPUS and TABLEAUX_DIR on CI's corpus at 92d8eee where T6 and T7 run and do not skip; nothing waits on another task; integrate needs T5 to T7 on that corpus and the neighbours at tabloio 099d07c and tableaud 27ae5e2
