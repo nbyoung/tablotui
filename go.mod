@@ -8,8 +8,8 @@ require (
 	charm.land/lipgloss/v2 v2.0.6
 	github.com/charmbracelet/colorprofile v0.4.3
 	github.com/charmbracelet/x/ansi v0.11.8
-	github.com/nbyoung/tablo v0.2.2-0.20261208151155-973fb739a987
-	github.com/nbyoung/tabloio v0.2.1
+	github.com/nbyoung/tablo v0.3.0
+	github.com/nbyoung/tabloio v0.3.0
 )
 
 require (

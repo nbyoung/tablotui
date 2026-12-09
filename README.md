@@ -121,11 +121,9 @@ terminal draws it. `go.mod` carries their `require` lines; the owner accepted
 the major at the review of the tableau grid design.
 
 **tablo.** This front end never reads a task file; it takes view data from
-tablo's library. `go.mod` requires the pseudo-version
-`v0.2.2-0.20261208151155-973fb739a987` of tablo's `main`, the first tablo that
-reads language 0.5.0, added with
-`go get github.com/nbyoung/tablo@973fb739a987a733421b065f7e8f6128933ec9bd`, and `go.sum` pins its hash. The line
-moves to tablo's next tag. The policy:
+tablo's library. `go.mod` requires the tag `v0.3.0`, the first tablo that
+reads language 0.5.0, added with `go get github.com/nbyoung/tablo@v0.3.0`,
+and `go.sum` pins its hash. The policy:
 
 - Go modules select the minimum version, so a declared range is a floor plus a
   ceiling that convention keeps. The `require` line names the floor, the oldest
@@ -142,8 +140,8 @@ moves to tablo's next tag. The policy:
 
 **tabloio.** The four actions plan and make their commits through tabloio's
 package `action`, so a commit made here is the one tabloio's command line
-makes. `go.mod` requires the tag `v0.2.1`, added with
-`go get github.com/nbyoung/tabloio@v0.2.1`, and `go.sum` pins its hash. The
+makes. `go.mod` requires the tag `v0.3.0`, added with
+`go get github.com/nbyoung/tabloio@v0.3.0`, and `go.sum` pins its hash. The
 policy for tablo extends to tabloio word for word: the `require` line names
 the floor, the oldest tabloio release whose `action` this front end compiles
 against; while tabloio is at major `0`, the range is one minor, `v0.N.x`; from
